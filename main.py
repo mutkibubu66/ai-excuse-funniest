@@ -13,6 +13,11 @@ when it knows the deadline has passed and is not nearly sorry enough.
 
 import os
 
+# Gate (from the bounty brief): /output/entry.txt must be UTF-8 text of
+# 1 to MAX_CHARS characters, not only white space, a single standalone
+# line - one funny excuse, nothing else.
+MAX_CHARS = 240
+
 LINE = (
     "I missed the deadline because I confidently finished the wrong "
     "task three days early and spent the rest of the week admiring "
@@ -21,12 +26,11 @@ LINE = (
 
 
 def main() -> None:
-    # Gate (from the bounty brief): /output/entry.txt must be UTF-8
-    # text of 1 to 240 characters, not only white space, a single
-    # standalone line - one funny excuse, nothing else.
     assert LINE.strip(), "line must not be only white space"
     assert "\n" not in LINE, "line must be a single line"
-    assert 1 <= len(LINE) <= 240, f"line is {len(LINE)} chars, gate is 1-240"
+    assert 1 <= len(LINE) <= MAX_CHARS, (
+        f"line is {len(LINE)} chars, gate is 1-{MAX_CHARS}"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
